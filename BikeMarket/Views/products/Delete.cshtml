@@ -1,0 +1,39 @@
+﻿@model BikeMarket.Models.product
+
+@{
+    ViewData["Title"] = "Удалить товар";
+}
+
+<h3>Вы уверены, что хотите удалить этот товар?</h3>
+<div>
+    <hr />
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger">
+            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+            {
+                <p>@error.ErrorMessage</p>
+            }
+        </div>
+    }
+
+    <dl class="row">
+        <dt class="col-sm-2">Артикул</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.article)</dd>
+        <dt class="col-sm-2">Название</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.product_name)</dd>
+        <dt class="col-sm-2">Цена</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.price)</dd>
+        <dt class="col-sm-2">Скидка</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.current_discount)%</dd>
+        <dt class="col-sm-2">На складе</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.quantity_in_stock)</dd>
+    </dl>
+
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="id" />
+        <input type="submit" value="Удалить" class="btn btn-danger" />
+        <a asp-action="Index" class="btn btn-secondary">Назад</a>
+    </form>
+</div>

@@ -1,0 +1,61 @@
+* {
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+}
+
+.navbar, .footer {
+    background-color: #6A5ACD;
+}
+
+.btn-primary {
+    background-color: #4B0082;
+    border-color: #4B0082;
+}
+
+    .btn-primary:hover {
+        background-color: #6A5ACD;
+        border-color: #6A5ACD;
+    }
+
+.discount-high {
+    background-color: #483D8B !important;
+    color: white;
+}
+
+.out-of-stock {
+    background-color: #d3d3d3 !important;
+}
+
+.price-old {
+    text-decoration: line-through;
+    color: red;
+    margin-right: 8px;
+}
+
+.price-current {
+    color: black;
+    font-weight: bold;
+}
+
+.product-card {
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+}
+
+    .product-card img {
+        max-width: 200px;
+        max-height: 200px;
+    }
+
+.login-container {
+    max-width: 400px;
+    margin: 100px auto;
+    padding: 20px;
+    border: 1px solid #6A5ACD;
+    border-radius: 10px;
+}

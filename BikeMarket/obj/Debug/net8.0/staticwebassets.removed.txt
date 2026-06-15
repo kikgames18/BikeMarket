@@ -1,0 +1,3 @@
+C:\Users\German\source\repos\BikeMarket\BikeMarket\wwwroot\images\icon.ico
+C:\Users\German\source\repos\BikeMarket\BikeMarket\wwwroot\images\icon.jpg
+C:\Users\German\source\repos\BikeMarket\BikeMarket\wwwroot\images\icon.png

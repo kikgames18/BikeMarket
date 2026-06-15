@@ -1,0 +1,32 @@
+﻿@model BikeMarket.Models.order
+
+@{
+    ViewData["Title"] = "Удалить заказ";
+}
+
+<h3>Вы уверены, что хотите удалить заказ №@Model.order_number?</h3>
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">Номер заказа</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.order_number)</dd>
+        <dt class="col-sm-3">Дата заказа</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.order_date)</dd>
+        <dt class="col-sm-3">Дата выдачи</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.delivery_date)</dd>
+        <dt class="col-sm-3">Код получения</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.pickup_code)</dd>
+        <dt class="col-sm-3">Статус</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.order_status)</dd>
+        <dt class="col-sm-3">Пункт выдачи</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.pickup_point.address)</dd>
+        <dt class="col-sm-3">Клиент</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.user.user_name)</dd>
+    </dl>
+
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="id" />
+        <input type="submit" value="Удалить" class="btn btn-danger" />
+        <a asp-action="Index" class="btn btn-secondary">Назад</a>
+    </form>
+</div>

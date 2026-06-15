@@ -1,0 +1,41 @@
+﻿@model IEnumerable<BikeMarket.Models.order>
+
+@{
+    ViewData["Title"] = "Заказы";
+}
+
+<p>
+    <a asp-action="Create" class="btn btn-success">Добавить заказ</a>
+</p>
+<table class="table table-bordered">
+    <thead class="table-light">
+        <tr>
+            <th>Номер</th>
+            <th>Дата заказа</th>
+            <th>Дата выдачи</th>
+            <th>Код получения</th>
+            <th>Статус</th>
+            <th>Пункт выдачи</th>
+            <th>Клиент</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model) {
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.order_number)</td>
+            <td>@Html.DisplayFor(modelItem => item.order_date)</td>
+            <td>@Html.DisplayFor(modelItem => item.delivery_date)</td>
+            <td>@Html.DisplayFor(modelItem => item.pickup_code)</td>
+            <td>@Html.DisplayFor(modelItem => item.order_status)</td>
+            <td>@Html.DisplayFor(modelItem => item.pickup_point.address)</td>
+            <td>@Html.DisplayFor(modelItem => item.user.user_name)</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.id" class="btn btn-sm btn-primary">Изменить</a>
+                <a asp-action="Details" asp-route-id="@item.id" class="btn btn-sm btn-info">Детали</a>
+                <a asp-action="Delete" asp-route-id="@item.id" class="btn btn-sm btn-danger">Удалить</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

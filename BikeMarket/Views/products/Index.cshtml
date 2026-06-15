@@ -1,0 +1,93 @@
+﻿@model IEnumerable<BikeMarket.Models.product>
+
+@{
+    ViewData["Title"] = "Товары";
+}
+
+@if (User.IsInRole("admin"))
+{
+    <div class="mb-3">
+        <a asp-action="Create" class="btn btn-success">Добавить товар</a>
+    </div>
+}
+
+@if (User.IsInRole("admin") || User.IsInRole("manager"))
+{
+    <form method="get" class="row g-2 mb-3">
+        <div class="col-md-4">
+            <input name="search" class="form-control" placeholder="Поиск..." value="@ViewBag.Search" />
+        </div>
+        <div class="col-md-3">
+            <select name="filter" class="form-select" onchange="this.form.submit()">
+                <option value="">Все диапазоны</option>
+                <option value="0-11" selected="@(ViewBag.Filter == "0-11")">0 - 11.99%</option>
+                <option value="12-18" selected="@(ViewBag.Filter == "12-18")">12 - 18.99%</option>
+                <option value="19+" selected="@(ViewBag.Filter == "19+")">19% и более</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <select name="sort" class="form-select" onchange="this.form.submit()">
+                <option value="">Без сортировки</option>
+                <option value="price_asc" selected="@(ViewBag.Sort == "price_asc")">Цена по возрастанию</option>
+                <option value="price_desc" selected="@(ViewBag.Sort == "price_desc")">Цена по убыванию</option>
+                <option value="stock_asc" selected="@(ViewBag.Sort == "stock_asc")">Кол-во по возрастанию</option>
+                <option value="stock_desc" selected="@(ViewBag.Sort == "stock_desc")">Кол-во по убыванию</option>
+                <option value="discount_asc" selected="@(ViewBag.Sort == "discount_asc")">Скидка по возрастанию</option>
+                <option value="discount_desc" selected="@(ViewBag.Sort == "discount_desc")">Скидка по убыванию</option>
+            </select>
+        </div>
+    </form>
+} 
+
+<div class="row">
+    @foreach (var item in Model)
+    {
+        var discountClass = item.current_discount > 15 ? "discount-high" : "";
+        var stockClass = item.quantity_in_stock == 0 ? "out-of-stock" : "";
+        var discountedPrice = item.price.HasValue && item.current_discount.HasValue
+        ? item.price - (item.price * item.current_discount / 100)
+        : item.price;
+
+        <div class="col-md-4">
+            <div class="product-card @discountClass @stockClass">
+                <div class="text-center">
+                    @if (!string.IsNullOrEmpty(item.product_photo_name))
+                    {
+                        <img src="~/images/@item.product_photo_name" alt="@item.product_name" />
+                    }
+                    else
+                    {
+                        <img src="~/images/picture.png" alt="Нет фото" />
+                    }
+                </div>
+                <h5>@item.product_name</h5>
+                <p class="text-muted">@item.product_type</p>
+                <p><small>@item.product_description</small></p>
+                <p><strong>Производитель:</strong> @item.manufacturer</p>
+                <p><strong>Поставщик:</strong> @item.supplier</p>
+                <p><strong>Ед. изм.:</strong> @item.unit</p>
+                <p><strong>На складе:</strong> @item.quantity_in_stock</p>
+                <p>
+                    @if (item.current_discount > 0)
+                    {
+                        <span class="price-old">@item.price ₽</span>
+                        <span class="price-current">@discountedPrice ₽</span>
+                        <span class="badge bg-danger">-@item.current_discount%</span>
+                    }
+                    else
+                    {
+                        <span class="price-current">@item.price ₽</span>
+                    }
+                </p>
+                @if (User.IsInRole("admin"))
+                {
+                    <div class="mt-2">
+                        <a asp-action="Edit" asp-route-id="@item.id" class="btn btn-sm btn-primary">Изменить</a>
+                        <a asp-action="Delete" asp-route-id="@item.id" class="btn btn-sm btn-danger">Удалить</a>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</div>
+

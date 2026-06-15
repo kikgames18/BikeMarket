@@ -1,0 +1,97 @@
+﻿@model BikeMarket.Models.product
+
+@{
+    ViewData["Title"] = "Редактировать товар";
+}
+
+<h4>Редактирование товара</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="id" />
+            <input type="hidden" asp-for="product_photo_name" />
+            <div class="form-group">
+                <label asp-for="article" class="control-label"></label>
+                <input asp-for="article" class="form-control" />
+                <span asp-validation-for="article" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="product_name" class="control-label"></label>
+                <input asp-for="product_name" class="form-control" />
+                <span asp-validation-for="product_name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="unit" class="control-label"></label>
+                <input asp-for="unit" class="form-control" />
+                <span asp-validation-for="unit" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="price" class="control-label"></label>
+                <input asp-for="price" class="form-control" />
+                <span asp-validation-for="price" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="supplier" class="control-label"></label>
+                <input asp-for="supplier" class="form-control" />
+                <span asp-validation-for="supplier" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="manufacturer" class="control-label"></label>
+                <input asp-for="manufacturer" class="form-control" />
+                <span asp-validation-for="manufacturer" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="product_type" class="control-label"></label>
+                <input asp-for="product_type" class="form-control" />
+                <span asp-validation-for="product_type" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="current_discount" class="control-label"></label>
+                <input asp-for="current_discount" class="form-control" />
+                <span asp-validation-for="current_discount" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="quantity_in_stock" class="control-label"></label>
+                <input asp-for="quantity_in_stock" class="form-control" />
+                <span asp-validation-for="quantity_in_stock" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="product_description" class="control-label"></label>
+                <textarea asp-for="product_description" class="form-control"></textarea>
+                <span asp-validation-for="product_description" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label>Фото товара</label>
+                <input name="imageFile" type="file" class="form-control" accept="image/*" />
+                @if (!string.IsNullOrEmpty(Model.product_photo_name))
+                {
+                    <div class="mt-2">
+                        <img src="~/images/@Model.product_photo_name" style="max-width: 150px; max-height: 150px;" />
+                        <p class="text-muted">@Model.product_photo_name</p>
+                    </div>
+                }
+            </div>
+            <div class="form-group mt-3">
+                <input type="submit" value="Сохранить" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Назад</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        // Запрет на открытие второго окна редактирования
+        if (sessionStorage.getItem("editOpen") === "true") {
+            alert("Окно редактирования уже открыто!");
+            window.location.href = "@Url.Action("Index")";
+        }
+        sessionStorage.setItem("editOpen", "true");
+        window.addEventListener("beforeunload", function () {
+            sessionStorage.removeItem("editOpen");
+        });
+    </script>
+}
